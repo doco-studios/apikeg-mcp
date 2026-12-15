@@ -29,6 +29,26 @@
       "type": "streamable-http",
       "url": "https://mail-preflight.apikeg.com/mcp",
       "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" }
+    },
+    "apikeg-job-radar": {
+      "type": "streamable-http",
+      "url": "https://job-radar.apikeg.com/mcp",
+      "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" }
+    },
+    "apikeg-seo-graph": {
+      "type": "streamable-http",
+      "url": "https://seo-graph.apikeg.com/mcp",
+      "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" }
+    },
+    "apikeg-geo-places": {
+      "type": "streamable-http",
+      "url": "https://geo-places.apikeg.com/mcp",
+      "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" }
+    },
+    "apikeg-news-pulse": {
+      "type": "streamable-http",
+      "url": "https://news-pulse.apikeg.com/mcp",
+      "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" }
     }
   }
 }

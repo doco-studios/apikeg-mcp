@@ -19,6 +19,11 @@
       "type": "streamable-http",
       "url": "https://hook-sink.apikeg.com/mcp",
       "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" }
+    },
+    "apikeg-open-dev": {
+      "type": "streamable-http",
+      "url": "https://open-dev.apikeg.com/mcp",
+      "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" }
     }
   }
 }

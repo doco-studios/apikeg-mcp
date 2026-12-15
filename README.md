@@ -5,11 +5,11 @@
 [![MCP Transport](https://img.shields.io/badge/MCP-Streamable_HTTP-7c3aed)](https://apikeg.com/llms.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate.svg)](./LICENSE)
 
-Official configuration presets, installable Agent `SKILL.md` packs, n8n workflow templates, and `curl` examples for **[API Keg](https://apikeg.com)** — 20 stateless **REST APIs** and **remote Streamable HTTP MCP servers** (`https://<service>.apikeg.com/mcp`) built for tasks where LLMs waste massive context or fail on binary files and exact math.
+Official configuration presets, installable Agent `SKILL.md` packs, n8n workflow templates, and `curl` examples for **[API Keg](https://apikeg.com)** — 26 stateless **REST APIs** and **remote Streamable HTTP MCP servers** (`https://<service>.apikeg.com/mcp`) built for tasks where LLMs waste massive context or fail on binary files and exact math.
 
 - **Zero local runtime:** Connects over standard Streamable HTTP—no Docker, Python, or `npx` wrapper needed.
 - **Test schemas for `$0.00`:** MCP `tools/list`, OpenAPI 3.1 specs, `hook-sink` inbox creation (`$0.00`), HTTP 400 schema validation errors, and `?dry_run=true` preflight checks are completely free.
-- **Simple auth & fractional-cent pricing:** Single `Bearer ak_live_...` API key (or MCP OAuth 2.1 sign-in) from [apikeg.com/account](https://apikeg.com/account). Calls cost `$0.0005–$0.005` (`$5/mo` Starter includes `$6.00` credit; `$20/mo` Growth includes `$28.00`; `$50/mo` Scale includes `$80.00`).
+- **Simple auth & fractional-cent pricing:** Single `Bearer ak_live_...` API key (or MCP OAuth 2.1 sign-in) from [apikeg.com/account](https://apikeg.com/account). Calls cost `$0.0003–$0.005` (`$5/mo` Starter includes `$6.00` credit; `$20/mo` Growth includes `$28.00`; `$50/mo` Scale includes `$80.00`).
 - **Stateless privacy:** Transformation payloads are processed transiently—never stored to train AI models.
 
 ---
@@ -66,21 +66,26 @@ Or drop any preset from [`./configs/`](./configs/) into `.mcp.json` / `.cursor/m
 
 ---
 
-## All 20 Remote MCP Servers & REST APIs
+## All 26 Remote MCP Servers & REST APIs
 
-### Pack 1: Coding & Context Compaction (Cut Token Burn 85–99%)
+### Pack 1: Coding, Open Dev & Context Compaction (Cut Token Burn 85–99%)
 | Service | Remote MCP Endpoint | Key Tools (`POST /v1/<kebab-name>`) | Unit Price |
 | :--- | :--- | :--- | :--- |
 | **[Trace Diet](https://trace-diet.apikeg.com)** | `https://trace-diet.apikeg.com/mcp` | `distill_har_capture`, `cluster_logs` | `$0.002–$0.008` |
 | **[Spec Slice](https://spec-slice.apikeg.com)** | `https://spec-slice.apikeg.com/mcp` | `slice_openapi_spec`, `slice_graphql_schema` | `$0.001` |
 | **[Context Crush](https://context-crush.apikeg.com)** | `https://context-crush.apikeg.com/mcp` | `compact_transcript`, `compact_email_thread`, `compact_workspace_export` | `$0.001–$0.005` |
 | **[HookSink](https://hook-sink.apikeg.com)** | `https://hook-sink.apikeg.com/mcp` | `create_inbox` (**Free**), `inspect_inbox_events`, `verify_webhook_signature`, `replay_event` | `$0.00` – `$0.003` |
+| **[Open Dev](https://open-dev.apikeg.com)** | `https://open-dev.apikeg.com/mcp` | `get_bluesky_profile`, `list_bluesky_posts`, `search_hacker_news`, `get_hacker_news_comments` | `$0.0003–$0.0075` |
 
-### Pack 2: GTM Enrichment, RevOps & Email Deliverability
+### Pack 2: GTM Enrichment, Hiring, SEO Graph & Email Deliverability
 | Service | Remote MCP Endpoint | Key Tools (`POST /v1/<kebab-name>`) | Unit Price |
 | :--- | :--- | :--- | :--- |
-| **[Corp Registry](https://corp-registry.apikeg.com)** | `https://corp-registry.apikeg.com/mcp` | `resolve_company_domain` (company name -> domain + LEI/CIK/Wikidata) | `$0.001–$0.015` |
+| **[Corp Registry](https://corp-registry.apikeg.com)** | `https://corp-registry.apikeg.com/mcp` | `resolve_company_domain`, `get_company_hierarchy`, `enrich_company_profile`, `find_similar_companies`, `discover_companies`, `estimate_company_headcount` | `$0.001–$0.015` |
+| **[Job Radar](https://job-radar.apikeg.com)** | `https://job-radar.apikeg.com/mcp` | `search_job_postings`, `get_company_open_jobs`, `get_job_posting_details`, `find_similar_jobs`, `track_leadership_changes` | `$0.0008–$0.003` |
 | **[Site Intel](https://site-intel.apikeg.com)** | `https://site-intel.apikeg.com/mcp` | `detect_company_tech_stack`, `extract_website_contacts`, `audit_site_seo` | `$0.001–$0.003` |
+| **[SEO Graph](https://seo-graph.apikeg.com)** | `https://seo-graph.apikeg.com/mcp` | `get_domain_authority`, `list_domain_backlinks`, `estimate_website_traffic`, `research_keyword_metrics`, `find_related_keywords` | `$0.001–$0.0206` |
+| **[Geo Places](https://geo-places.apikeg.com)** | `https://geo-places.apikeg.com/mcp` | `validate_postal_address`, `autocomplete_address`, `search_local_businesses` | `$0.0008–$0.001` |
+| **[News Pulse](https://news-pulse.apikeg.com)** | `https://news-pulse.apikeg.com/mcp` | `search_news_articles` (real-time global news & entity search) | `$0.0008` |
 | **[WHOIS & RDAP](https://whois-rdap.apikeg.com)** | `https://whois-rdap.apikeg.com/mcp` | `lookup_domain_whois` (lifecycle, registrar, DNSSEC, expiry) | `$0.0005–$0.005` |
 | **[CRM Cleanse](https://crm-cleanse.apikeg.com)** | `https://crm-cleanse.apikeg.com/mcp` | `validate_phone_number`, `cleanse_contact_batch`, `compare_contact_pair` | `$0.0005–$0.01` |
 | **[Domain Deliverability](https://domain-deliverability.apikeg.com)** | `https://domain-deliverability.apikeg.com/mcp` | `verify_email_deliverability`, `verify_email_batch`, `audit_sender_domain` | `$0.0005–$0.0125` |
@@ -95,12 +100,13 @@ Or drop any preset from [`./configs/`](./configs/) into `.mcp.json` / `.cursor/m
 | **[Doc Redline](https://doc-redline.apikeg.com)** | `https://doc-redline.apikeg.com/mcp` | `diff_documents` (CriticMarkup + `.docx` Track Changes), `diff_tables` | `$0.002` |
 | **[Chart Viz](https://chart-viz.apikeg.com)** | `https://chart-viz.apikeg.com/mcp` | `render_chart` (waterfall, funnel, Gantt, bar, line), `render_kpi_card` | `$0.001–$0.002` |
 
-### Pack 4: Web Extraction, E-Commerce, Recruiting & Logistics
+### Pack 4: Web Extraction, E-Commerce, Recruiting, Real Estate & Logistics
 | Service | Remote MCP Endpoint | Key Tools (`POST /v1/<kebab-name>`) | Unit Price |
 | :--- | :--- | :--- | :--- |
 | **[DOM Harvest](https://dom-harvest.apikeg.com)** | `https://dom-harvest.apikeg.com/mcp` | `scrape_webpage`, `harvest_page_structures`, `extract_by_schema` | `$0.001–$0.003` |
-| **[Product Intel](https://product-intel.apikeg.com)** | `https://product-intel.apikeg.com/mcp` | `extract_ecommerce_product` (price, variants, GTIN/UPC, stock) | `$0.001` |
+| **[Product Intel](https://product-intel.apikeg.com)** | `https://product-intel.apikeg.com/mcp` | `extract_ecommerce_product`, `lookup_product_barcode` (GTIN/UPC/EAN/ISBN) | `$0.001–$0.0108` |
 | **[Resume Parse](https://resume-parse.apikeg.com)** | `https://resume-parse.apikeg.com/mcp` | `parse_resume` (PDF/DOCX/RTF/HTML/TXT -> structured JSON `<60ms`) | `$0.005` |
+| **[Civic Property](https://civic-property.apikeg.com)** | `https://civic-property.apikeg.com/mcp` | `estimate_property_rent` (US residential rent & bedroom estimates) | `$0.003` |
 | **[CalendarICS](https://calendar-ics.apikeg.com)** | `https://calendar-ics.apikeg.com/mcp` | `generate_calendar_invite`, `validate_ics_payload` (with auto-repair) | `$0.001` |
 | **[Barcode Pass](https://barcode-pass.apikeg.com)** | `https://barcode-pass.apikeg.com/mcp` | `generate_barcode`, `generate_label_sheet` (Avery/Zebra), `validate_gtin_check_digit` | `$0.0005–$0.008` |
 
@@ -108,7 +114,7 @@ Or drop any preset from [`./configs/`](./configs/) into `.mcp.json` / `.cursor/m
 
 ## Repository Contents
 
-- **[`configs/`](./configs/)** — Drop-in `.mcp.json` bundles (All 20, Coding Token Diet, GTM Enrichment, Office & SQL).
+- **[`configs/`](./configs/)** — Drop-in `.mcp.json` bundles (All 26, Coding Token Diet, GTM Enrichment, Office & SQL).
 - **[`skills/`](./skills/)** — Installable `SKILL.md` instructions for Claude Code, Cursor, Codex, and Antigravity.
 - **[`n8n-workflows/`](./n8n-workflows/)** — 5 importable n8n workflow JSON templates for lead enrichment, CSV-to-XLSX reporting, `.docx` proposals, email deliverability gates, and resume intake.
 - **[`examples/`](./examples/)** — Zero-dependency shell benchmarks testing free `?dry_run=true` validation and free `hook-sink` inbox provisioning.

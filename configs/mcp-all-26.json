@@ -19,6 +19,12 @@
     "apikeg-site-intel": { "type": "streamable-http", "url": "https://site-intel.apikeg.com/mcp", "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" } },
     "apikeg-corp-registry": { "type": "streamable-http", "url": "https://corp-registry.apikeg.com/mcp", "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" } },
     "apikeg-resume-parse": { "type": "streamable-http", "url": "https://resume-parse.apikeg.com/mcp", "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" } },
-    "apikeg-product-intel": { "type": "streamable-http", "url": "https://product-intel.apikeg.com/mcp", "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" } }
+    "apikeg-product-intel": { "type": "streamable-http", "url": "https://product-intel.apikeg.com/mcp", "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" } },
+    "apikeg-open-dev": { "type": "streamable-http", "url": "https://open-dev.apikeg.com/mcp", "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" } },
+    "apikeg-job-radar": { "type": "streamable-http", "url": "https://job-radar.apikeg.com/mcp", "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" } },
+    "apikeg-geo-places": { "type": "streamable-http", "url": "https://geo-places.apikeg.com/mcp", "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" } },
+    "apikeg-news-pulse": { "type": "streamable-http", "url": "https://news-pulse.apikeg.com/mcp", "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" } },
+    "apikeg-civic-property": { "type": "streamable-http", "url": "https://civic-property.apikeg.com/mcp", "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" } },
+    "apikeg-seo-graph": { "type": "streamable-http", "url": "https://seo-graph.apikeg.com/mcp", "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" } }
   }
 }

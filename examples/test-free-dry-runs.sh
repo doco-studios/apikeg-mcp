@@ -19,7 +19,13 @@ curl -sS -X POST "https://sheet-sql.apikeg.com/v1/query-tabular-data?dry_run=tru
   -d '{"tables":{"sales":"region,amount\nUS,1200\nEU,850"},"sql":"SELECT region, SUM(amount) AS total FROM sales GROUP BY region"}'
 echo -e "\n"
 
-echo "=== 4. Free Schema Dry-Run: MCP tools/list over Streamable HTTP ($0.00) ==="
+echo "=== 4. Free Schema Dry-Run: Job Radar Company Open Jobs ($0.00) ==="
+curl -sS -X POST "https://job-radar.apikeg.com/v1/get-company-open-jobs?dry_run=true" \
+  -H "Content-Type: application/json" \
+  -d '{"domain":"stripe.com"}'
+echo -e "\n"
+
+echo "=== 5. Free Discovery: MCP tools/list over Streamable HTTP ($0.00) ==="
 curl -sS -X POST "https://trace-diet.apikeg.com/mcp" \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | head -c 400
