@@ -117,7 +117,24 @@ Or drop any preset from [`./configs/`](./configs/) into `.mcp.json` / `.cursor/m
 - **[`configs/`](./configs/)** — Drop-in `.mcp.json` bundles (All 26, Coding Token Diet, GTM Enrichment, Office & SQL).
 - **[`skills/`](./skills/)** — Installable `SKILL.md` instructions for Claude Code, Cursor, Codex, and Antigravity.
 - **[`n8n-workflows/`](./n8n-workflows/)** — 5 importable n8n workflow JSON templates for lead enrichment, CSV-to-XLSX reporting, `.docx` proposals, email deliverability gates, and resume intake.
-- **[`examples/`](./examples/)** — Zero-dependency shell benchmarks testing free `?dry_run=true` validation and free `hook-sink` inbox provisioning.
+- **[`examples/`](./examples/)** — Zero-dependency shell, Python (`examples/python_quickstart.py`), and Node.js (`examples/node_quickstart.mjs`) quickstarts testing free `?dry_run=true` validation, MCP `tools/list`, and free `hook-sink` inbox provisioning.
+
+---
+
+## Independent Registry & Glama Connector Verification
+
+All 20 `com.apikeg/*` servers are verified in the **Official MCP Registry** (`registry.modelcontextprotocol.io`) and scored on **[Glama MCP Connectors](https://glama.ai/mcp/connectors)**, where you can browse tool schemas, check endpoint health scores, and test servers interactively in [Glama MCP Inspector](https://glama.ai/mcp/inspector):
+
+| Connector | Glama Quality Score & Live Inspector |
+| :--- | :--- |
+| **HookSink** (`com.apikeg/hook-sink`) | [![HookSink MCP connector](https://glama.ai/mcp/connectors/com.apikeg/hook-sink/badges/score.svg)](https://glama.ai/mcp/connectors/com.apikeg/hook-sink) |
+| **Trace Diet** (`com.apikeg/trace-diet`) | [![Trace Diet MCP connector](https://glama.ai/mcp/connectors/com.apikeg/trace-diet/badges/score.svg)](https://glama.ai/mcp/connectors/com.apikeg/trace-diet) |
+| **Spec Slice** (`com.apikeg/spec-slice`) | [![Spec Slice MCP connector](https://glama.ai/mcp/connectors/com.apikeg/spec-slice/badges/score.svg)](https://glama.ai/mcp/connectors/com.apikeg/spec-slice) |
+| **Context Crush** (`com.apikeg/context-crush`) | [![Context Crush MCP connector](https://glama.ai/mcp/connectors/com.apikeg/context-crush/badges/score.svg)](https://glama.ai/mcp/connectors/com.apikeg/context-crush) |
+| **Site Intel** (`com.apikeg/site-intel`) | [![Site Intel MCP connector](https://glama.ai/mcp/connectors/com.apikeg/site-intel/badges/score.svg)](https://glama.ai/mcp/connectors/com.apikeg/site-intel) |
+| **Office Template** (`com.apikeg/office-template`) | [![Office Template MCP connector](https://glama.ai/mcp/connectors/com.apikeg/office-template/badges/score.svg)](https://glama.ai/mcp/connectors/com.apikeg/office-template) |
+| **Sheet SQL** (`com.apikeg/sheet-sql`) | [![Sheet SQL MCP connector](https://glama.ai/mcp/connectors/com.apikeg/sheet-sql/badges/score.svg)](https://glama.ai/mcp/connectors/com.apikeg/sheet-sql) |
+| **PDF Forge** (`com.apikeg/pdf-forge`) | [![PDF Forge MCP connector](https://glama.ai/mcp/connectors/com.apikeg/pdf-forge/badges/score.svg)](https://glama.ai/mcp/connectors/com.apikeg/pdf-forge) |
 
 ## Links
 - **Directory & Docs:** [https://apikeg.com](https://apikeg.com)
