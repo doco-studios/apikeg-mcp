@@ -1,0 +1,29 @@
+{
+  "mcpServers": {
+    "apikeg-office-template": {
+      "type": "streamable-http",
+      "url": "https://office-template.apikeg.com/mcp",
+      "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" }
+    },
+    "apikeg-sheet-sql": {
+      "type": "streamable-http",
+      "url": "https://sheet-sql.apikeg.com/mcp",
+      "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" }
+    },
+    "apikeg-pdf-forge": {
+      "type": "streamable-http",
+      "url": "https://pdf-forge.apikeg.com/mcp",
+      "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" }
+    },
+    "apikeg-doc-redline": {
+      "type": "streamable-http",
+      "url": "https://doc-redline.apikeg.com/mcp",
+      "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" }
+    },
+    "apikeg-chart-viz": {
+      "type": "streamable-http",
+      "url": "https://chart-viz.apikeg.com/mcp",
+      "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" }
+    }
+  }
+}

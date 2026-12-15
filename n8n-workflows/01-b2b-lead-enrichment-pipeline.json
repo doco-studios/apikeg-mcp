@@ -1,0 +1,87 @@
+{
+  "name": "API Keg — B2B Company to Verified Contacts & CRM Dedupe Pipeline",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://corp-registry.apikeg.com/v1/resolve-company-domain",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "Bearer {{ $env.APIKEG_API_KEY }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"companyName\": \"Bayerische Motoren Werke AG\",\n  \"country\": \"DE\"\n}"
+      },
+      "id": "resolve-domain",
+      "name": "1. Resolve Company Domain (Corp Registry)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://site-intel.apikeg.com/v1/extract-website-contacts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "Bearer {{ $env.APIKEG_API_KEY }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"domain\": \"{{ $json.data.domain || 'acme.com' }}\",\n  \"type\": \"all\",\n  \"verification_status\": \"deliverable_only\",\n  \"limit\": 25\n}"
+      },
+      "id": "extract-contacts",
+      "name": "2. Extract Deliverable Website Contacts (Site Intel)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [760, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://site-intel.apikeg.com/v1/detect-company-tech-stack",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "Bearer {{ $env.APIKEG_API_KEY }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"domain\": \"{{ $('1. Resolve Company Domain (Corp Registry)').item.json.data.domain || 'acme.com' }}\",\n  \"mode\": \"full\"\n}"
+      },
+      "id": "detect-tech-stack",
+      "name": "3. Detect Company Tech Stack (Site Intel)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1040, 300]
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [[{ "node": "1. Resolve Company Domain (Corp Registry)", "type": "main", "index": 0 }]]
+    },
+    "1. Resolve Company Domain (Corp Registry)": {
+      "main": [[{ "node": "2. Extract Deliverable Website Contacts (Site Intel)", "type": "main", "index": 0 }]]
+    },
+    "2. Extract Deliverable Website Contacts (Site Intel)": {
+      "main": [[{ "node": "3. Detect Company Tech Stack (Site Intel)", "type": "main", "index": 0 }]]
+    }
+  }
+}

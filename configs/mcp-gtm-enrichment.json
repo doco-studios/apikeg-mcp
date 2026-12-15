@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "apikeg-corp-registry": {
+      "type": "streamable-http",
+      "url": "https://corp-registry.apikeg.com/mcp",
+      "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" }
+    },
+    "apikeg-site-intel": {
+      "type": "streamable-http",
+      "url": "https://site-intel.apikeg.com/mcp",
+      "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" }
+    },
+    "apikeg-whois-rdap": {
+      "type": "streamable-http",
+      "url": "https://whois-rdap.apikeg.com/mcp",
+      "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" }
+    },
+    "apikeg-crm-cleanse": {
+      "type": "streamable-http",
+      "url": "https://crm-cleanse.apikeg.com/mcp",
+      "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" }
+    },
+    "apikeg-domain-deliverability": {
+      "type": "streamable-http",
+      "url": "https://domain-deliverability.apikeg.com/mcp",
+      "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" }
+    },
+    "apikeg-mail-preflight": {
+      "type": "streamable-http",
+      "url": "https://mail-preflight.apikeg.com/mcp",
+      "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" }
+    }
+  }
+}

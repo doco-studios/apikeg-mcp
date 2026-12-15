@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "apikeg-trace-diet": {
+      "type": "streamable-http",
+      "url": "https://trace-diet.apikeg.com/mcp",
+      "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" }
+    },
+    "apikeg-spec-slice": {
+      "type": "streamable-http",
+      "url": "https://spec-slice.apikeg.com/mcp",
+      "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" }
+    },
+    "apikeg-context-crush": {
+      "type": "streamable-http",
+      "url": "https://context-crush.apikeg.com/mcp",
+      "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" }
+    },
+    "apikeg-hook-sink": {
+      "type": "streamable-http",
+      "url": "https://hook-sink.apikeg.com/mcp",
+      "headers": { "Authorization": "Bearer ${APIKEG_API_KEY}" }
+    }
+  }
+}

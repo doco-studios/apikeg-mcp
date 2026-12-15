@@ -1,0 +1,39 @@
+{
+  "name": "API Keg — Structured Resume & CV Parser for ATS Intake",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://resume-parse.apikeg.com/v1/parse-resume",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "Bearer {{ $env.APIKEG_API_KEY }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"raw_text\": \"Jane Doe\\njane.doe@example.com | (415) 555-0192 | San Francisco, CA\\n\\nExperience\\nStaff Software Engineer | Acme Systems | Jan 2021 - Present\\n- Built TypeScript and Kubernetes microservices.\\n\\nSkills\\nTypeScript, Go, Kubernetes, PostgreSQL\",\n  \"defaultCountry\": \"US\",\n  \"includeConfidence\": true\n}"
+      },
+      "id": "parse-resume",
+      "name": "Parse Resume to Structured JSON (Resume Parse)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [540, 300]
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [[{ "node": "Parse Resume to Structured JSON (Resume Parse)", "type": "main", "index": 0 }]]
+    }
+  }
+}
