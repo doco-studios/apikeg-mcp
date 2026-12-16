@@ -1,11 +1,12 @@
 # API Keg — Remote MCP Servers & Deterministic REST APIs for AI Agents
 
 [![Website](https://img.shields.io/badge/Catalog-apikeg.com-0284c7)](https://apikeg.com)
+[![x402 Protocol](https://img.shields.io/badge/x402_v2-USDC_on_Base-0052ff)](https://apikeg.com/.well-known/api-catalog)
 [![Use Cases](https://img.shields.io/badge/Use_Cases-100%2B_Intents-15803d)](https://apikeg.com/use-cases)
 [![MCP Transport](https://img.shields.io/badge/MCP-Streamable_HTTP-7c3aed)](https://apikeg.com/llms.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate.svg)](./LICENSE)
 
-Official configuration presets, installable Agent `SKILL.md` packs, n8n workflow templates, and `curl` examples for **[API Keg](https://apikeg.com)** — 26 stateless **REST APIs** and **remote Streamable HTTP MCP servers** (`https://<service>.apikeg.com/mcp`) built for tasks where LLMs waste massive context or fail on binary files and exact math.
+Official configuration presets, installable Agent `SKILL.md` packs, n8n workflow templates, and `curl` examples for **[API Keg](https://apikeg.com)** — 26 stateless **REST APIs** (68 pay-per-call `x402` v2 endpoints + 1 free inbox generator) and **remote Streamable HTTP MCP servers** (`https://<service>.apikeg.com/mcp`) built for tasks where LLMs waste massive context or fail on binary files and exact math.
 
 - **Zero local runtime:** Connects over standard Streamable HTTP—no Docker, Python, or `npx` wrapper needed.
 - **Test schemas for `$0.00`:** MCP `tools/list`, OpenAPI 3.1 specs, `hook-sink` inbox creation (`$0.00`), HTTP 400 schema validation errors, and `?dry_run=true` preflight checks are completely free.
@@ -64,6 +65,29 @@ Or drop any preset from [`./configs/`](./configs/) into `.mcp.json` / `.cursor/m
 ```
 *(Clients supporting MCP OAuth 2.1 can omit `headers` and authenticate interactively in the browser.)*
 
+### 3. Pay Per Request over HTTP 402 (`x402` v2 Base USDC — Zero Signup)
+
+Every paid REST endpoint answers unauthenticated requests with `HTTP 402` and a Base64 `PAYMENT-REQUIRED` header (`x402Version: 2`, Base mainnet `eip155:8453`, USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`, settled gaslessly via the Coinbase CDP facilitator). Any `x402` v2 client (`@x402/fetch`, `x402-axios`, Coinbase AgentKit, or EIP-3009 wallet signer) pays automatically with zero API keys:
+
+```ts
+import { wrapFetchWithPayment, x402Client } from "@x402/fetch";
+import { registerExactEvmScheme } from "@x402/evm/exact/client";
+import { privateKeyToAccount } from "viem/accounts";
+
+const client = new x402Client();
+registerExactEvmScheme(client, { signer: privateKeyToAccount(process.env.EVM_PRIVATE_KEY as `0x${string}`) });
+const fetchWithPay = wrapFetchWithPayment(fetch, client);
+
+const res = await fetchWithPay("https://open-dev.apikeg.com/v1/search-hacker-news", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ query: "x402", limit: 5 }),
+});
+console.log(await res.json());
+```
+
+Every `https://<service>.apikeg.com` origin publishes machine-readable discovery manifests at `/.well-known/x402.json` (with Bazaar input/output JSON Schemas), `/openapi.json`, `/llms.txt`, and `/.well-known/mcp.json`. Failed or invalid requests (`4xx`/`5xx`) never settle payment (`$0.00`).
+
 ---
 
 ## All 26 Remote MCP Servers & REST APIs
@@ -117,13 +141,13 @@ Or drop any preset from [`./configs/`](./configs/) into `.mcp.json` / `.cursor/m
 - **[`configs/`](./configs/)** — Drop-in `.mcp.json` bundles (All 26, Coding Token Diet, GTM Enrichment, Office & SQL).
 - **[`skills/`](./skills/)** — Installable `SKILL.md` instructions for Claude Code, Cursor, Codex, and Antigravity.
 - **[`n8n-workflows/`](./n8n-workflows/)** — 5 importable n8n workflow JSON templates for lead enrichment, CSV-to-XLSX reporting, `.docx` proposals, email deliverability gates, and resume intake.
-- **[`examples/`](./examples/)** — Zero-dependency shell, Python (`examples/python_quickstart.py`), and Node.js (`examples/node_quickstart.mjs`) quickstarts testing free `?dry_run=true` validation, MCP `tools/list`, and free `hook-sink` inbox provisioning.
+- **[`examples/`](./examples/)** — Ready-to-run shell, Python (`examples/python_quickstart.py`), and Node.js (`examples/node_quickstart.mjs`) quickstarts testing free `?dry_run=true` validation, MCP `tools/list`, and free `hook-sink` inbox provisioning.
 
 ---
 
-## Independent Registry & Glama Connector Verification
+## Independent Registry, x402scan & Glama Verification
 
-20 `com.apikeg/*` servers (26 total across `*.apikeg.com`) are verified in the **Official MCP Registry** (`registry.modelcontextprotocol.io`) and scored on **[Glama MCP Connectors](https://glama.ai/mcp/connectors)**, where you can browse tool schemas, check endpoint health scores, and test servers interactively in [Glama MCP Inspector](https://glama.ai/mcp/inspector):
+All **26 / 26** `com.apikeg/*` servers are verified in the **Official MCP Registry** (`registry.modelcontextprotocol.io`), indexed on **[x402scan](https://www.x402scan.com)**, and scored on **[Glama MCP Connectors](https://glama.ai/mcp/connectors)**, where you can browse tool schemas, check endpoint health scores, and test servers interactively in [Glama MCP Inspector](https://glama.ai/mcp/inspector):
 
 | Connector | Glama Quality Score & Live Inspector |
 | :--- | :--- |
