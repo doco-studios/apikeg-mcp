@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "apikeg-hub": {
+      "type": "streamable-http",
+      "url": "https://apikeg.com/mcp"
+    }
+  }
+}

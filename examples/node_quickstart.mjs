@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Zero-dependency Node.js 20+ / TypeScript quickstart for API Keg REST & Streamable HTTP MCP.
+// Node.js 20+ quickstart for API Keg REST & Streamable HTTP MCP.
 
 const API_KEY = process.env.APIKEG_API_KEY || "";
 

@@ -6,11 +6,11 @@
 [![MCP Transport](https://img.shields.io/badge/MCP-Streamable_HTTP-7c3aed)](https://apikeg.com/llms.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate.svg)](./LICENSE)
 
-Official configuration presets, installable Agent `SKILL.md` packs, n8n workflow templates, and `curl` examples for **[API Keg](https://apikeg.com)** — 26 stateless **REST APIs** (68 pay-per-call `x402` v2 endpoints + 1 free inbox generator) and **remote Streamable HTTP MCP servers** (`https://<service>.apikeg.com/mcp`) built for tasks where LLMs waste massive context or fail on binary files and exact math.
+Official configuration presets, `@apikeg/mcp` stdio bridge, installable Agent `SKILL.md` packs, n8n workflow templates, and `x402` / `curl` examples for **[API Keg](https://apikeg.com)** — 26 stateless **REST APIs** (69 tools) and **remote Streamable HTTP MCP servers** (`https://apikeg.com/mcp` unified router + `https://<service>.apikeg.com/mcp`) built for tasks where LLMs waste massive context or fail on binary files and exact math.
 
-- **Zero local runtime:** Connects over standard Streamable HTTP—no Docker, Python, or `npx` wrapper needed.
-- **Test schemas for `$0.00`:** MCP `tools/list`, OpenAPI 3.1 specs, `hook-sink` inbox creation (`$0.00`), HTTP 400 schema validation errors, and `?dry_run=true` preflight checks are completely free.
-- **Pay-per-call `x402` or monthly API key:** Pay per request with zero signup via `HTTP 402` (`x402` v2 `USDC` on Base), or use a single `Bearer ak_live_...` API key / MCP OAuth 2.1 sign-in from [apikeg.com/account](https://apikeg.com/account) (`$5/mo` Starter includes `$6.00` credit; `$20/mo` Growth includes `$28.00`; `$50/mo` Scale includes `$80.00`).
+- **Unified 1-URL MCP Hub:** Connect `https://apikeg.com/mcp` once for progressive 3-tool discovery across all 69 tools, or use curated vertical bundles (`?bundle=coding`, `?bundle=docs`, `?bundle=revops`, `?bundle=web`, `?bundle=commerce`).
+- **3 Free Calls / Endpoint / 24h + Free `?dry_run=true`:** Every verified-email account (`ak_live_...` API key or MCP OAuth 2.1 login from [apikeg.com/account](https://apikeg.com/account)) includes **3 free live calls every 24 hours on every API endpoint** across all 26 APIs—plus unlimited free `?dry_run=true` schema validation and free `hook-sink` inbox creation (`$0.00`).
+- **Pay-per-call `x402` or Unified All-Access credit pool:** Pay per request with zero signup via `HTTP 402` (`x402` v2 `USDC` on Base), or activate an **All-Access** monthly credit pool covering all 26 APIs (`$5/mo` Starter = `$6.00` credit; `$20/mo` Growth = `$28.00` credit; `$100/mo` Scale = `$160.00` credit).
 - **Stateless privacy:** Transformation payloads are processed transiently—never stored to train AI models.
 
 ---
@@ -35,13 +35,16 @@ curl -sS -X POST "https://trace-diet.apikeg.com/v1/cluster-logs?dry_run=true" \
 
 ### 2. Connect to Claude Code, Cursor, Windsurf, or Claude Desktop
 
-Add individual servers via CLI in **Claude Code**:
+Connect the **Unified Meta-MCP Hub** (recommended—exposes all 69 tools via 3 compact discovery/execution tools) or curated bundles in **Claude Code**:
 
 ```bash
-claude mcp add --transport http apikeg-trace-diet https://trace-diet.apikeg.com/mcp
-claude mcp add --transport http apikeg-spec-slice https://spec-slice.apikeg.com/mcp
-claude mcp add --transport http apikeg-sheet-sql https://sheet-sql.apikeg.com/mcp
-claude mcp add --transport http apikeg-hook-sink https://hook-sink.apikeg.com/mcp
+# Unified Hub (all 26 APIs & 69 tools via progressive discovery)
+claude mcp add --transport http apikeg https://apikeg.com/mcp
+
+# Or curated direct-tool vertical bundles:
+claude mcp add --transport http apikeg-coding "https://apikeg.com/mcp?bundle=coding"
+claude mcp add --transport http apikeg-docs "https://apikeg.com/mcp?bundle=docs"
+claude mcp add --transport http apikeg-revops "https://apikeg.com/mcp?bundle=revops"
 ```
 
 Or drop any preset from [`./configs/`](./configs/) into `.mcp.json` / `.cursor/mcp.json`:
@@ -138,7 +141,8 @@ Every `https://<service>.apikeg.com` origin publishes machine-readable discovery
 
 ## Repository Contents
 
-- **[`configs/`](./configs/)** — Drop-in `.mcp.json` bundles (All 26, Coding Token Diet, GTM Enrichment, Office & SQL).
+- **[`configs/`](./configs/)** — Drop-in `.mcp.json` bundles (`mcp-unified-hub.json`, All 26, Coding Token Diet, GTM Enrichment, Office & SQL).
+- **[`packages/apikeg-mcp/`](./packages/apikeg-mcp/)** — `@apikeg/mcp` stdio-to-Streamable-HTTP bridge for stdio-only MCP clients.
 - **[`skills/`](./skills/)** — Installable `SKILL.md` instructions for Claude Code, Cursor, Codex, and Antigravity.
 - **[`n8n-workflows/`](./n8n-workflows/)** — 5 importable n8n workflow JSON templates for lead enrichment, CSV-to-XLSX reporting, `.docx` proposals, email deliverability gates, and resume intake.
 - **[`examples/`](./examples/)** — Ready-to-run shell, Python (`examples/python_quickstart.py`), and Node.js (`examples/node_quickstart.mjs`) quickstarts testing free `?dry_run=true` validation, MCP `tools/list`, and free `hook-sink` inbox provisioning.
@@ -161,7 +165,9 @@ All **26 / 26** `com.apikeg/*` servers are verified in the **Official MCP Regist
 | **PDF Forge** (`com.apikeg/pdf-forge`) | [![PDF Forge MCP connector](https://glama.ai/mcp/connectors/com.apikeg/pdf-forge/badges/score.svg)](https://glama.ai/mcp/connectors/com.apikeg/pdf-forge) |
 
 ## Links
-- **Directory & Docs:** [https://apikeg.com](https://apikeg.com)
-- **API Keys & Plans:** [https://apikeg.com/account](https://apikeg.com/account)
+- **Directory & Quickstart:** [https://apikeg.com](https://apikeg.com)
+- **Integration Docs:** [https://apikeg.com/docs](https://apikeg.com/docs)
+- **Pricing & Free Daily Quota:** [https://apikeg.com/pricing](https://apikeg.com/pricing)
+- **API Keys & All-Access Plans:** [https://apikeg.com/account](https://apikeg.com/account)
 - **Use-Case Finder:** [https://apikeg.com/use-cases](https://apikeg.com/use-cases)
-- **Master `llms.txt`:** [https://apikeg.com/llms.txt](https://apikeg.com/llms.txt)
+- **Compact `llms.txt` (<5 KB) & Full Catalog:** [https://apikeg.com/llms.txt](https://apikeg.com/llms.txt) · [https://apikeg.com/llms-full.txt](https://apikeg.com/llms-full.txt)

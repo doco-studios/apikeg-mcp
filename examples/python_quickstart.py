@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-dependency Python 3 quickstart for API Keg REST & Streamable HTTP MCP endpoints."""
+"""Standard-library Python 3 quickstart for API Keg REST & Streamable HTTP MCP endpoints."""
 
 import json
 import os

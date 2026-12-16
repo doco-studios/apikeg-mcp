@@ -1,0 +1,34 @@
+{
+  "name": "@apikeg/mcp",
+  "version": "1.0.0",
+  "description": "Stdio-to-Streamable-HTTP MCP bridge for API Keg (apikeg.com) — 69 deterministic tools across 26 APIs with 3 free calls/endpoint/24h, All-Access API keys, and x402 v2 Base USDC.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "apikeg-mcp": "./bin/apikeg-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/doco-studios/apikeg-mcp.git",
+    "directory": "packages/apikeg-mcp"
+  },
+  "homepage": "https://apikeg.com/docs",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "x402",
+    "apikeg",
+    "openapi",
+    "docx",
+    "xlsx",
+    "sql"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
