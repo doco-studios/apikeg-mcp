@@ -123,7 +123,7 @@ Or drop any preset from [`./configs/`](./configs/) into `.mcp.json` / `.cursor/m
 
 ## Independent Registry & Glama Connector Verification
 
-All 20 `com.apikeg/*` servers are verified in the **Official MCP Registry** (`registry.modelcontextprotocol.io`) and scored on **[Glama MCP Connectors](https://glama.ai/mcp/connectors)**, where you can browse tool schemas, check endpoint health scores, and test servers interactively in [Glama MCP Inspector](https://glama.ai/mcp/inspector):
+20 `com.apikeg/*` servers (26 total across `*.apikeg.com`) are verified in the **Official MCP Registry** (`registry.modelcontextprotocol.io`) and scored on **[Glama MCP Connectors](https://glama.ai/mcp/connectors)**, where you can browse tool schemas, check endpoint health scores, and test servers interactively in [Glama MCP Inspector](https://glama.ai/mcp/inspector):
 
 | Connector | Glama Quality Score & Live Inspector |
 | :--- | :--- |
