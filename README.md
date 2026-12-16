@@ -9,7 +9,7 @@ Official configuration presets, installable Agent `SKILL.md` packs, n8n workflow
 
 - **Zero local runtime:** Connects over standard Streamable HTTP—no Docker, Python, or `npx` wrapper needed.
 - **Test schemas for `$0.00`:** MCP `tools/list`, OpenAPI 3.1 specs, `hook-sink` inbox creation (`$0.00`), HTTP 400 schema validation errors, and `?dry_run=true` preflight checks are completely free.
-- **Simple auth & fractional-cent pricing:** Single `Bearer ak_live_...` API key (or MCP OAuth 2.1 sign-in) from [apikeg.com/account](https://apikeg.com/account). Calls cost `$0.0003–$0.005` (`$5/mo` Starter includes `$6.00` credit; `$20/mo` Growth includes `$28.00`; `$50/mo` Scale includes `$80.00`).
+- **Pay-per-call `x402` or monthly API key:** Pay per request with zero signup via `HTTP 402` (`x402` v2 `USDC` on Base), or use a single `Bearer ak_live_...` API key / MCP OAuth 2.1 sign-in from [apikeg.com/account](https://apikeg.com/account) (`$5/mo` Starter includes `$6.00` credit; `$20/mo` Growth includes `$28.00`; `$50/mo` Scale includes `$80.00`).
 - **Stateless privacy:** Transformation payloads are processed transiently—never stored to train AI models.
 
 ---
