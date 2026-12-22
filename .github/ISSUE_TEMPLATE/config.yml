@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security issue
+    url: https://apikeg.com/security
+    about: Please don't report vulnerabilities in a public issue.
+  - name: Account, billing and API support
+    url: https://apikeg.com/contact
+    about: Contact API Keg support.
+  - name: Service status
+    url: https://apikeg.com/status
+    about: See whether a service is available.

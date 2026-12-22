@@ -4,6 +4,7 @@
   "mcpName": "com.apikeg/hub",
   "description": "Connects MCP clients that only support stdio to API Keg's remote MCP server (apikeg.com).",
   "license": "MIT",
+  "author": "DOCO LLC (https://apikeg.com/about)",
   "type": "module",
   "bin": {
     "apikeg-mcp": "bin/apikeg-mcp.mjs"

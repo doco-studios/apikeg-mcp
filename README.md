@@ -8,7 +8,7 @@
 
 [API Keg](https://apikeg.com) gives AI agents and workflows 95 tools across 34 services. Use them through one remote MCP server or as REST APIs, with nothing to install.
 
-This repository has MCP configurations, agent skills, n8n templates and examples.
+This repository has MCP configurations, agent skills, n8n templates and examples. API Keg and this GitHub organization are run by [DOCO LLC](https://apikeg.com/about), a California company.
 
 ## Try it without a key
 
@@ -195,4 +195,4 @@ Every service is in the [official MCP registry](https://registry.modelcontextpro
 
 [Quick start](https://apikeg.com/quickstart) · [Docs](https://apikeg.com/docs) · [Use cases](https://apikeg.com/use-cases) · [Errors](https://apikeg.com/errors) · [Status](https://apikeg.com/status) · [Releases](https://apikeg.com/releases) · [llms.txt](https://apikeg.com/llms.txt) · [Postman collection](https://apikeg.com/postman/collection.json)
 
-Questions: see the [contact page](https://apikeg.com/contact). API Keg is run by DOCO LLC in Sacramento, California.
+Questions: see the [contact page](https://apikeg.com/contact). To report a vulnerability, see the [security policy](./SECURITY.md).
