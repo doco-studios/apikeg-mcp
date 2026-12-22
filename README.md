@@ -55,7 +55,7 @@ Every account also has a test key (`ak_test_`). It returns fixed example results
 - **Starter:** $5/mo for $15 of credit
 - **Growth:** $20/mo for $80 of credit
 - **Scale:** $100/mo for $500 of credit
-- **Per call with x402:** $0.002–$0.103 in USDC on Base, with no account
+- **Per call with x402:** $0.002–$0.125 in USDC on Base, with no account
 
 Plan credit works with every tool. When it runs out, calls stop until it renews, so there are no overage charges. Calls that return an error are not charged. See [pricing](https://apikeg.com/pricing).
 
@@ -95,7 +95,7 @@ Each service has its own MCP server at `https://<service>.apikeg.com/mcp`. Each 
 
 | Service | Tools | Price per call |
 | :--- | :--- | :--- |
-| [listen](https://listen.apikeg.com) | `compute_fft`, `analyze_spectrum`, `detect_tempo_and_key`, `measure_loudness`, `extract_midi_notes`, `compare_to_reference`, `transcribe_audio` | $0.005–$0.092 |
+| [listen](https://listen.apikeg.com) | `compute_fft`, `analyze_spectrum`, `detect_tempo_and_key`, `measure_loudness`, `extract_midi_notes`, `compare_to_reference`, `transcribe_audio` | $0.005–$0.125 |
 
 ### Developer Tools & Agent Context
 
