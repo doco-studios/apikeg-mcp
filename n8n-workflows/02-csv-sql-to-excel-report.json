@@ -1,5 +1,5 @@
 {
-  "name": "API Keg — SQL Join Over CSV/JSON & Multi-Tab XLSX Export",
+  "name": "API Keg: SQL on CSV and JSON, with an Excel file",
   "nodes": [
     {
       "parameters": {},
@@ -7,33 +7,42 @@
       "name": "When clicking 'Execute workflow'",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
-      "position": [240, 300]
+      "position": [
+        240,
+        300
+      ]
     },
     {
       "parameters": {
         "method": "POST",
         "url": "https://sheet-sql.apikeg.com/v1/query-tabular-data",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            { "name": "Authorization", "value": "Bearer {{ $env.APIKEG_API_KEY }}" },
-            { "name": "Content-Type", "value": "application/json" }
-          ]
-        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"coerceCurrencyNumbers\": true,\n  \"maxRows\": 500,\n  \"exportXlsx\": true,\n  \"tables\": {\n    \"orders\": \"order_id,customer_id,amount\\n101,c1,\\\"$1,250.50\\\"\\n102,c1,\\\"$749.50\\\"\\n103,c2,\\\"$500.00\\\"\",\n    \"customers\": [{\"id\":\"c1\",\"name\":\"Acme Corp\",\"region\":\"US\"},{\"id\":\"c2\",\"name\":\"Globex\",\"region\":\"EU\"}]\n  },\n  \"sql\": \"SELECT c.name, c.region, SUM(o.amount) AS total_spend FROM customers c LEFT JOIN orders o ON c.id = o.customer_id GROUP BY c.id, c.name, c.region ORDER BY total_spend DESC\"\n}"
+        "jsonBody": "{\n  \"coerceCurrencyNumbers\": true,\n  \"maxRows\": 500,\n  \"exportXlsx\": true,\n  \"tables\": {\n    \"orders\": \"order_id,customer_id,amount\\n101,c1,\\\"$1,250.50\\\"\\n102,c1,\\\"$749.50\\\"\\n103,c2,\\\"$500.00\\\"\",\n    \"customers\": \"[{\\\"id\\\": \\\"c1\\\", \\\"name\\\": \\\"Acme Corp\\\", \\\"region\\\": \\\"US\\\"}, {\\\"id\\\": \\\"c2\\\", \\\"name\\\": \\\"Globex\\\", \\\"region\\\": \\\"EU\\\"}]\"\n  },\n  \"sql\": \"SELECT c.name, c.region, SUM(o.amount) AS total_spend FROM customers c LEFT JOIN orders o ON c.id = o.customer_id GROUP BY c.id, c.name, c.region ORDER BY total_spend DESC\"\n}"
       },
       "id": "sheet-sql-query",
       "name": "Run SQL Join & Export XLSX (Sheet SQL)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [540, 300]
+      "position": [
+        540,
+        300
+      ]
     }
   ],
   "connections": {
     "When clicking 'Execute workflow'": {
-      "main": [[{ "node": "Run SQL Join & Export XLSX (Sheet SQL)", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Run SQL Join & Export XLSX (Sheet SQL)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   }
 }

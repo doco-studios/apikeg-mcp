@@ -1,5 +1,5 @@
 {
-  "name": "API Keg — Pre-Send Email QA & Sender SPF/DMARC Deliverability Gate",
+  "name": "API Keg: check a sender domain and an email before sending",
   "nodes": [
     {
       "parameters": {},
@@ -7,19 +7,17 @@
       "name": "When clicking 'Execute workflow'",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
-      "position": [220, 300]
+      "position": [
+        220,
+        300
+      ]
     },
     {
       "parameters": {
         "method": "POST",
         "url": "https://domain-deliverability.apikeg.com/v1/audit-sender-domain",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            { "name": "Authorization", "value": "Bearer {{ $env.APIKEG_API_KEY }}" },
-            { "name": "Content-Type", "value": "application/json" }
-          ]
-        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "{\n  \"domain\": \"acme.com\",\n  \"dkimSelectors\": [\"google\", \"s1\"]\n}"
@@ -28,19 +26,17 @@
       "name": "1. Audit Sender SPF/DMARC/DKIM (Domain Deliverability)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [500, 300]
+      "position": [
+        500,
+        300
+      ]
     },
     {
       "parameters": {
         "method": "POST",
         "url": "https://mail-preflight.apikeg.com/v1/audit-email-template",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            { "name": "Authorization", "value": "Bearer {{ $env.APIKEG_API_KEY }}" },
-            { "name": "Content-Type", "value": "application/json" }
-          ]
-        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "{\n  \"subject\": \"Welcome to Acme!\",\n  \"preheader\": \"Your workspace is ready.\",\n  \"emailCategory\": \"marketing\",\n  \"html\": \"<!DOCTYPE html><html><body><p>Hi there, <a href='https://acme.com/start'>Launch Workspace</a> · <a href='https://acme.com/unsubscribe'>Unsubscribe</a></p></body></html>\"\n}"
@@ -49,15 +45,34 @@
       "name": "2. Check Gmail 102KB Clipping & Dark Mode (MailPreflight)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [800, 300]
+      "position": [
+        800,
+        300
+      ]
     }
   ],
   "connections": {
     "When clicking 'Execute workflow'": {
-      "main": [[{ "node": "1. Audit Sender SPF/DMARC/DKIM (Domain Deliverability)", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "1. Audit Sender SPF/DMARC/DKIM (Domain Deliverability)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "1. Audit Sender SPF/DMARC/DKIM (Domain Deliverability)": {
-      "main": [[{ "node": "2. Check Gmail 102KB Clipping & Dark Mode (MailPreflight)", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "2. Check Gmail 102KB Clipping & Dark Mode (MailPreflight)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   }
 }

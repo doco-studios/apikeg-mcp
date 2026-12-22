@@ -1,5 +1,5 @@
 {
-  "name": "API Keg — Brand-Safe Corporate DOCX / PPTX Proposal Generator",
+  "name": "API Keg: fill in a Word proposal template",
   "nodes": [
     {
       "parameters": {},
@@ -7,33 +7,76 @@
       "name": "When clicking 'Execute workflow'",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
-      "position": [240, 300]
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "template",
+              "name": "templateBase64",
+              "type": "string",
+              "value": "PASTE_YOUR_DOCX_FILE_AS_BASE64"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "template-file",
+      "name": "1. Your Word Template (Base64)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        390,
+        300
+      ]
     },
     {
       "parameters": {
         "method": "POST",
         "url": "https://office-template.apikeg.com/v1/merge-office-template",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            { "name": "Authorization", "value": "Bearer {{ $env.APIKEG_API_KEY }}" },
-            { "name": "Content-Type", "value": "application/json" }
-          ]
-        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={\n  \"fileBase64\": \"{{ $json.templateBase64 }}\",\n  \"format\": \"docx\",\n  \"variables\": {\n    \"customer_name\": \"Acme Robotics, Inc.\",\n    \"contract_id\": \"MSA-2026-089\"\n  },\n  \"tableLoops\": {\n    \"items\": [\n      { \"sku\": \"ENT-SEAT\", \"description\": \"Enterprise Agent Seat\", \"qty\": 25, \"total\": \"$2,500\" }\n    ]\n  }\n}"
       },
       "id": "merge-docx",
-      "name": "Populate Corporate DOCX Template (Office Template)",
+      "name": "2. Fill In the Template (Office Template)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [540, 300]
+      "position": [
+        660,
+        300
+      ]
     }
   ],
   "connections": {
     "When clicking 'Execute workflow'": {
-      "main": [[{ "node": "Populate Corporate DOCX Template (Office Template)", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "1. Your Word Template (Base64)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. Your Word Template (Base64)": {
+      "main": [
+        [
+          {
+            "node": "2. Fill In the Template (Office Template)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   }
 }

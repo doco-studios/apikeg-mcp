@@ -1,26 +1,32 @@
 #!/usr/bin/env node
+import { readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 
-const VALID_BUNDLES = new Set(["coding", "revops", "docs", "web", "commerce"]);
+const VERSION = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
+const VALID_BUNDLES = new Set(["coding","revops","docs","web","commerce"]);
 
 function resolveRemoteMcpUrl(argv, env) {
   let bundle = env.APIKEG_BUNDLE || "";
   let service = env.APIKEG_SERVICE || "";
   let domain = env.APIKEG_DOMAIN || "apikeg.com";
+  let playground = false;
 
   for (const arg of argv) {
     if (arg.startsWith("--bundle=")) bundle = arg.slice("--bundle=".length).trim();
     else if (arg.startsWith("--service=")) service = arg.slice("--service=".length).trim();
     else if (arg.startsWith("--domain=")) domain = arg.slice("--domain=".length).trim();
+    else if (arg === "--playground") playground = true;
     else if (arg === "--help" || arg === "-h") {
       process.stderr.write(
-        "Usage: apikeg-mcp [--bundle=coding|revops|docs|web|commerce] [--service=<slug>]\n" +
-          "Env:   APIKEG_API_KEY=ak_live_... (optional; enables 3 free calls/endpoint/24h or All-Access credit)\n",
+        "Usage: apikeg-mcp [--bundle=<name>] [--service=<name>] [--playground]\n" +
+          `Bundles: ${[...VALID_BUNDLES].join(", ")}\n` +
+          "Env:   APIKEG_API_KEY=ak_live_... (from https://apikeg.com/account; not needed with --playground)\n",
       );
       process.exit(0);
     }
   }
 
+  if (playground) return `https://${domain}/mcp?playground=1`;
   if (service) {
     if (!/^[a-z0-9-]{2,48}$/.test(service)) {
       throw new Error(`Invalid --service slug: "${service}"`);
@@ -64,7 +70,7 @@ rl.on("line", async (line) => {
     const headers = {
       "Content-Type": "application/json",
       Accept: "application/json",
-      "User-Agent": "@apikeg/mcp/1.0.0",
+      "User-Agent": `@apikeg/mcp/${VERSION}`,
     };
     if (apiKey) {
       headers.Authorization = `Bearer ${apiKey}`;

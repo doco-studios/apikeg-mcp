@@ -1,17 +1,25 @@
 # `@apikeg/mcp`
 
-Thin stdio-to-Streamable-HTTP MCP bridge for **[API Keg](https://apikeg.com)** (69 deterministic tools across 26 services).
+A small bridge that connects MCP clients that only support local (stdio) servers to [API Keg](https://apikeg.com), which has 69 tools across 26 services.
 
-> **Note:** Clients supporting remote Streamable HTTP MCP (Claude Code, Cursor, Windsurf, VS Code, Claude Desktop) can connect directly to `https://apikeg.com/mcp` with zero local package install. Use `@apikeg/mcp` for stdio-only MCP hosts.
+> Claude Code, Cursor, VS Code and most other clients can connect to `https://apikeg.com/mcp` directly. They do not need this package. See the [quick start](https://apikeg.com/quickstart).
 
-## Usage
+## Set up
+
+The package is not on npm yet, so run it from a copy of this repository:
+
+```bash
+git clone https://github.com/doco-studios/apikeg-mcp.git
+```
+
+Then add it to your client's configuration, with the full path to the file:
 
 ```json
 {
   "mcpServers": {
     "apikeg": {
-      "command": "npx",
-      "args": ["-y", "@apikeg/mcp"],
+      "command": "node",
+      "args": ["/path/to/apikeg-mcp/packages/apikeg-mcp/bin/apikeg-mcp.mjs"],
       "env": {
         "APIKEG_API_KEY": "ak_live_YOUR_KEY"
       }
@@ -20,13 +28,20 @@ Thin stdio-to-Streamable-HTTP MCP bridge for **[API Keg](https://apikeg.com)** (
 }
 ```
 
-### Curated Vertical Bundles & Single-Service Mode
+It needs Node.js 20 or later.
 
-- `--bundle=coding` — `spec-slice`, `trace-diet`, `context-crush`, `hook-sink`, `open-dev`
-- `--bundle=docs` — `office-template`, `sheet-sql`, `pdf-forge`, `doc-redline`, `chart-viz`
-- `--bundle=revops` — `crm-cleanse`, `domain-deliverability`, `mail-preflight`, `corp-registry`, `job-radar`
-- `--bundle=web` — `dom-harvest`, `site-intel`, `seo-graph`, `whois-rdap`, `news-pulse`
-- `--bundle=commerce` — `product-intel`, `barcode-pass`, `geo-places`, `civic-property`, `calendar-ics`, `resume-parse`
-- `--service=<slug>` — Connect a single service such as `--service=sheet-sql`
+## Options
 
-Get a verified-email `ak_live_...` key at [https://apikeg.com/account](https://apikeg.com/account) (**3 free calls per API endpoint every 24 hours**, plus optional `$5` / `$20` / `$100` All-Access monthly credit pools across all 26 APIs).
+Without options, it connects to the main server, which reaches every tool. To load fewer tools directly, add one of these to `args`:
+
+- `--bundle=coding`: `context-crush`, `spec-slice`, `trace-diet`, `hook-sink`
+- `--bundle=revops`: `crm-cleanse`, `domain-deliverability`, `corp-registry`, `site-intel`, `job-radar`
+- `--bundle=docs`: `office-template`, `pdf-forge`, `sheet-sql`, `doc-redline`, `chart-viz`, `calendar-ics`
+- `--bundle=web`: `dom-harvest`, `seo-graph`, `whois-rdap`, `open-dev`, `news-pulse`
+- `--bundle=commerce`: `product-intel`, `barcode-pass`, `geo-places`, `civic-property`
+- `--service=<name>`: one service, such as `--service=sheet-sql`
+- `--playground`: no key needed, 10 free calls a day with small inputs
+
+## Keys
+
+Get a key at [apikeg.com/account](https://apikeg.com/account). A live key (`ak_live_`) needs a plan: $5/mo for $15 credit, $20/mo for $80 credit, or $100/mo for $500 credit. A test key (`ak_test_`) is free and returns example results.

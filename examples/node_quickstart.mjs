@@ -31,7 +31,7 @@ console.log(
       coerceCurrencyNumbers: true,
       tables: {
         orders: 'order_id,customer_id,amount\n101,c1,"$1,250.50"\n102,c1,"$749.50"',
-        customers: [{ id: "c1", name: "Acme Corp", region: "US" }],
+        customers: JSON.stringify([{ id: "c1", name: "Acme Corp", region: "US" }]),
       },
       sql: "SELECT c.name, SUM(o.amount) AS total_spend FROM customers c JOIN orders o ON c.id = o.customer_id GROUP BY c.id",
     },

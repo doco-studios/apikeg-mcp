@@ -1,8 +1,11 @@
 {
   "mcpServers": {
-    "apikeg-hub": {
+    "apikeg": {
       "type": "streamable-http",
-      "url": "https://apikeg.com/mcp"
+      "url": "https://apikeg.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIKEG_API_KEY}"
+      }
     }
   }
 }

@@ -9,7 +9,11 @@ API_KEY = os.environ.get("APIKEG_API_KEY", "")
 
 
 def post_json(url: str, payload: dict, bearer_key: str = "") -> dict:
-    headers = {"Content-Type": "application/json", "Accept": "application/json"}
+    headers = {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "User-Agent": "apikeg-python-quickstart",
+    }
     if bearer_key:
         headers["Authorization"] = f"Bearer {bearer_key}"
     req = urllib.request.Request(
