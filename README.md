@@ -6,13 +6,13 @@
 [![x402](https://img.shields.io/badge/x402-USDC_on_Base-0052ff)](https://apikeg.com/x402)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate.svg)](./LICENSE)
 
-[API Keg](https://apikeg.com) gives AI agents and workflows 69 tools across 26 services. Use them through one remote MCP server or as REST APIs, with nothing to install.
+[API Keg](https://apikeg.com) gives AI agents and workflows 95 tools across 34 services. Use them through one remote MCP server or as REST APIs, with nothing to install.
 
 This repository has MCP configurations, agent skills, n8n templates and examples.
 
 ## Try it without a key
 
-The [playground](https://apikeg.com/playground) covers 26 tools with small inputs. You get 10 free calls a day.
+The [playground](https://apikeg.com/playground) covers 34 tools with small inputs. You get 10 free calls a day.
 
 ```bash
 # Over REST
@@ -46,7 +46,7 @@ claude mcp add --transport http apikeg https://apikeg.com/mcp --header "Authoriz
 
 The [quick start](https://apikeg.com/quickstart) covers Cursor, VS Code, Codex and other clients. You can also copy a file from [`configs/`](./configs/).
 
-The main server exposes 3 tools: `list_apikeg_tools`, `describe_apikeg_tool` and `call_apikeg_tool`. Together they reach every API Keg tool without filling your context window. To load tools directly, use a bundle: `?bundle=coding`, `?bundle=revops`, `?bundle=docs`, `?bundle=web`, `?bundle=commerce`.
+The main server exposes 3 tools: `list_apikeg_tools`, `describe_apikeg_tool` and `call_apikeg_tool`. Together they reach every API Keg tool without filling your context window. To load tools directly, use a bundle: `?bundle=audio`, `?bundle=coding`, `?bundle=revops`, `?bundle=docs`, `?bundle=web`, `?bundle=commerce`.
 
 Every account also has a test key (`ak_test_`). It returns fixed example results and is never charged.
 
@@ -91,14 +91,23 @@ Use a separate wallet with a small balance. x402 also works over MCP, and there 
 
 Each service has its own MCP server at `https://<service>.apikeg.com/mcp`. Each tool is also a REST endpoint: `query_tabular_data` is `POST https://sheet-sql.apikeg.com/v1/query-tabular-data`.
 
+### Audio & Music
+
+| Service | Tools | Price per call |
+| :--- | :--- | :--- |
+| [listen](https://listen.apikeg.com) | `compute_fft`, `analyze_spectrum`, `detect_tempo_and_key`, `measure_loudness`, `extract_midi_notes`, `compare_to_reference`, `transcribe_audio` | $0.005–$0.092 |
+
 ### Developer Tools & Agent Context
 
 | Service | Tools | Price per call |
 | :--- | :--- | :--- |
 | [context-crush](https://context-crush.apikeg.com) | `compact_transcript`, `compact_email_thread`, `compact_workspace_export` | $0.005–$0.025 |
-| [spec-slice](https://spec-slice.apikeg.com) | `slice_openapi_spec`, `slice_graphql_schema` | $0.005 |
+| [spec-slice](https://spec-slice.apikeg.com) | `slice_openapi_spec`, `slice_graphql_schema`, `validate_api_request` | $0.005 |
 | [trace-diet](https://trace-diet.apikeg.com) | `distill_har_capture`, `cluster_logs` | $0.01–$0.04 |
 | [hook-sink](https://hook-sink.apikeg.com) | `create_inbox`, `inspect_inbox_events`, `verify_webhook_signature`, `replay_event` | Free or $0.002–$0.015 |
+| [vendor-status](https://vendor-status.apikeg.com) | `check_vendor_status` | $0.005 |
+| [tool-scout](https://tool-scout.apikeg.com) | `find_paid_tools`, `find_site_access`, `compare_mcp_server` | $0.005–$0.01 |
+| [signed-proof](https://signed-proof.apikeg.com) | `witness_page`, `check_deliverable`, `verify_signed_record` | Free or $0.01 |
 
 ### Documents, Sheets & Charts
 
@@ -109,6 +118,9 @@ Each service has its own MCP server at `https://<service>.apikeg.com/mcp`. Each 
 | [doc-redline](https://doc-redline.apikeg.com) | `diff_documents`, `diff_tables` | $0.01 |
 | [sheet-sql](https://sheet-sql.apikeg.com) | `query_tabular_data`, `build_xlsx_workbook` | $0.01–$0.05 |
 | [chart-viz](https://chart-viz.apikeg.com) | `render_chart`, `render_kpi_card` | $0.005–$0.01 |
+| [doc-read](https://doc-read.apikeg.com) | `read_document` | $0.005 |
+| [remote-slice](https://remote-slice.apikeg.com) | `query_remote_table` | $0.01 |
+| [source-check](https://source-check.apikeg.com) | `check_claims`, `check_references`, `check_figures` | $0.005–$0.01 |
 
 ### Email, Domains & Calendar
 
@@ -137,6 +149,7 @@ Each service has its own MCP server at `https://<service>.apikeg.com/mcp`. Each 
 | [seo-graph](https://seo-graph.apikeg.com) | `get_domain_authority`, `list_domain_backlinks`, `estimate_website_traffic`, `research_keyword_metrics`, `find_related_keywords` | $0.005–$0.103 |
 | [news-pulse](https://news-pulse.apikeg.com) | `search_news_articles` | $0.005 |
 | [open-dev](https://open-dev.apikeg.com) | `get_bluesky_profile`, `list_bluesky_posts`, `search_hacker_news`, `get_hacker_news_comments` | $0.005–$0.0375 |
+| [live-page](https://live-page.apikeg.com) | `read_live_page`, `xray_page`, `audit_page_layout`, `check_deployment`, `read_page_changes`, `get_brand_kit` | $0.005–$0.01 |
 
 ### Commerce, Places & Property
 

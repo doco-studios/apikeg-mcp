@@ -1,7 +1,7 @@
 /** Passes messages between a stdio client and API Keg's remote MCP server. */
 import { LocalRedactionError, readArguments, redactToolArguments } from "./local-redaction.mjs";
 
-export const BUNDLES = ["coding","revops","docs","web","commerce"];
+export const BUNDLES = ["audio","coding","revops","docs","web","commerce"];
 const VERSION_KEY = "io.modelcontextprotocol/protocolVersion";
 
 const isRecord = (value) => typeof value === "object" && value !== null && !Array.isArray(value);

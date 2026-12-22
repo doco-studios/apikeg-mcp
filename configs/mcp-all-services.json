@@ -1,5 +1,19 @@
 {
   "mcpServers": {
+    "apikeg-listen": {
+      "type": "streamable-http",
+      "url": "https://listen.apikeg.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIKEG_API_KEY}"
+      }
+    },
+    "apikeg-live-page": {
+      "type": "streamable-http",
+      "url": "https://live-page.apikeg.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIKEG_API_KEY}"
+      }
+    },
     "apikeg-crm-cleanse": {
       "type": "streamable-http",
       "url": "https://crm-cleanse.apikeg.com/mcp",
@@ -178,6 +192,48 @@
     "apikeg-seo-graph": {
       "type": "streamable-http",
       "url": "https://seo-graph.apikeg.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIKEG_API_KEY}"
+      }
+    },
+    "apikeg-doc-read": {
+      "type": "streamable-http",
+      "url": "https://doc-read.apikeg.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIKEG_API_KEY}"
+      }
+    },
+    "apikeg-remote-slice": {
+      "type": "streamable-http",
+      "url": "https://remote-slice.apikeg.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIKEG_API_KEY}"
+      }
+    },
+    "apikeg-source-check": {
+      "type": "streamable-http",
+      "url": "https://source-check.apikeg.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIKEG_API_KEY}"
+      }
+    },
+    "apikeg-signed-proof": {
+      "type": "streamable-http",
+      "url": "https://signed-proof.apikeg.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIKEG_API_KEY}"
+      }
+    },
+    "apikeg-vendor-status": {
+      "type": "streamable-http",
+      "url": "https://vendor-status.apikeg.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIKEG_API_KEY}"
+      }
+    },
+    "apikeg-tool-scout": {
+      "type": "streamable-http",
+      "url": "https://tool-scout.apikeg.com/mcp",
       "headers": {
         "Authorization": "Bearer ${APIKEG_API_KEY}"
       }
