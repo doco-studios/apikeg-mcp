@@ -4,6 +4,17 @@ A small bridge that connects MCP clients that only support local (stdio) servers
 
 > Claude Code, Cursor, VS Code and most other clients can connect to `https://apikeg.com/mcp` directly. They do not need this package. See the [quick start](https://apikeg.com/quickstart).
 
+## Removes secrets before sending
+
+Logs and network captures often contain keys, cookies and passwords. The package replaces them with `[REDACTED:<type>]` on your computer, so they are not sent to API Keg. It does this for two tools, called directly or through `call_apikeg_tool`:
+
+- `cluster_logs`: the values of named secrets, such as `password=` or `DB_PASSWORD`, private keys, passwords in URLs, and known key formats
+- `distill_har_capture`: credential headers, cookies, query and form parameters, JSON fields and known key formats. Fields the tool does not use, such as cookie lists and socket messages, are not sent at all.
+
+The [full list](https://apikeg.com/data-handling#har-redaction) is the one the service itself uses. A secret with an unusual name or format can be missed, so remove live credentials yourself where you can. Input to other tools is sent as it is.
+
+To switch this off, add `--no-local-redact` to `args`, or set `APIKEG_LOCAL_REDACT` to `false`.
+
 ## Set up
 
 The package is not on npm yet, so run it from a copy of this repository:
@@ -41,6 +52,7 @@ Without options, it connects to the main server, which reaches every tool. To lo
 - `--bundle=commerce`: `product-intel`, `barcode-pass`, `geo-places`, `civic-property`
 - `--service=<name>`: one service, such as `--service=sheet-sql`
 - `--playground`: no key needed, 10 free calls a day with small inputs
+- `--no-local-redact`: send logs and network captures without removing secrets first
 
 ## Keys
 

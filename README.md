@@ -155,13 +155,13 @@ SEO, rent and headcount figures are estimates, and the results say so. Email che
 - **[`skills/`](./skills/)**: `SKILL.md` files that tell an agent when to use API Keg
 - **[`n8n-workflows/`](./n8n-workflows/)**: templates for company lookup, SQL to Excel, Word proposals, email checks and résumés
 - **[`examples/`](./examples/)**: shell, Python and Node.js scripts that run without a key
-- **[`packages/apikeg-mcp/`](./packages/apikeg-mcp/)**: a bridge for MCP clients that only support local (stdio) servers
+- **[`packages/apikeg-mcp/`](./packages/apikeg-mcp/)**: a bridge for MCP clients that only support local (stdio) servers. It also removes known secrets from logs and network captures before sending them
 
 To use an n8n template, import it and create a **Header Auth** credential named `Authorization` with the value `Bearer ak_live_...`. Then select it in each HTTP Request node.
 
 ## Data
 
-We do not save the content of your requests or responses, with two exceptions: webhook inboxes, and transcript deduplication if you turn it on. We do not use your data to train AI models. See [data handling](https://apikeg.com/data-handling).
+We do not save the content of your requests or responses, with two exceptions. Webhooks sent to a `hook-sink` inbox are held until the inbox expires, at most 24 hours. If you send `find_similar_companies` a `dedupeSessionId`, the domains it has returned are held for up to 6 hours. We do not use your data to train AI models. See [data handling](https://apikeg.com/data-handling).
 
 ## Listed on
 
@@ -182,4 +182,4 @@ Every service is in the [official MCP registry](https://registry.modelcontextpro
 
 [Quick start](https://apikeg.com/quickstart) · [Docs](https://apikeg.com/docs) · [Use cases](https://apikeg.com/use-cases) · [Errors](https://apikeg.com/errors) · [Status](https://apikeg.com/status) · [Releases](https://apikeg.com/releases) · [llms.txt](https://apikeg.com/llms.txt) · [Postman collection](https://apikeg.com/postman/collection.json)
 
-Questions: support@apikeg.com. API Keg is run by DOCO LLC in Sacramento, California.
+Questions: see the [contact page](https://apikeg.com/contact). API Keg is run by DOCO LLC in Sacramento, California.

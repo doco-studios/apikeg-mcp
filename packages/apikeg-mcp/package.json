@@ -1,15 +1,21 @@
 {
   "name": "@apikeg/mcp",
   "version": "1.0.0",
+  "mcpName": "com.apikeg/hub",
   "description": "Connects MCP clients that only support stdio to API Keg's remote MCP server (apikeg.com).",
   "license": "MIT",
   "type": "module",
   "bin": {
-    "apikeg-mcp": "./bin/apikeg-mcp.mjs"
+    "apikeg-mcp": "bin/apikeg-mcp.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
   },
   "files": [
     "bin/",
-    "README.md"
+    "lib/",
+    "README.md",
+    "LICENSE"
   ],
   "repository": {
     "type": "git",
